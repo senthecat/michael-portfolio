@@ -1,7 +1,7 @@
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { lazy, Suspense, useState } from 'react';
 import { SiGithub } from 'react-icons/si';
-import { formatUpdateDate, getProjectBySlug, mediaCaption, mediaPoster, mediaSrc } from '../data/projects';
+import { formatUpdateDate, getProjectBySlug, mediaCaption, mediaLoop, mediaPoster, mediaSrc } from '../data/projects';
 import type { Category, MediaItem, ProjectModel, ProjectUpdate } from '../data/projects';
 import ProjectMedia, { mediaKind } from '../components/ProjectMedia';
 
@@ -60,6 +60,7 @@ function Gallery({ media, title }: { media: MediaItem[]; title: string }) {
             key={active}
             src={mediaSrc(media[active])}
             poster={mediaPoster(media[active])}
+            loop={mediaLoop(media[active])}
             alt={caption ?? `${title} — ${active + 1} of ${media.length}`}
             className="w-full h-full object-contain"
           />
@@ -88,7 +89,7 @@ function Gallery({ media, title }: { media: MediaItem[]; title: string }) {
                 i === active ? 'border-blue-500 opacity-100' : 'border-transparent opacity-60 hover:opacity-80'
               }`}
             >
-              <ProjectMedia src={mediaSrc(m)} poster={mediaPoster(m)} alt="" mode="thumb" className="w-full h-full object-cover" />
+              <ProjectMedia src={mediaSrc(m)} poster={mediaPoster(m)} loop={mediaLoop(m)} alt="" mode="thumb" className="w-full h-full object-cover" />
             </button>
           ))}
         </div>
@@ -115,6 +116,7 @@ function UpdatesTimeline({ updates, dotClass }: { updates: ProjectUpdate[]; dotC
               <ProjectMedia
                 src={mediaSrc(u.media)}
                 poster={mediaPoster(u.media)}
+                loop={mediaLoop(u.media)}
                 alt={mediaCaption(u.media) ?? u.title}
                 className="w-full h-full object-contain"
               />

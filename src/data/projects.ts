@@ -22,11 +22,13 @@ export interface ProjectUpdate {
 }
 
 // A photo, video or YouTube URL, optionally with a caption (and a poster frame for videos).
-export type MediaItem = string | { src: string; caption?: string; poster?: string };
+// `loop` marks a short clip that autoplays muted on repeat, like a GIF.
+export type MediaItem = string | { src: string; caption?: string; poster?: string; loop?: boolean };
 
 export const mediaSrc = (m: MediaItem) => (typeof m === 'string' ? m : m.src);
 export const mediaCaption = (m: MediaItem) => (typeof m === 'string' ? undefined : m.caption);
 export const mediaPoster = (m: MediaItem) => (typeof m === 'string' ? undefined : m.poster);
+export const mediaLoop = (m: MediaItem) => (typeof m === 'string' ? false : !!m.loop);
 
 export interface Project {
   id: string;
@@ -56,10 +58,12 @@ const ASSETS_BASE = `${import.meta.env.BASE_URL}assets`;
 const img = (path: string) => `${ASSETS_BASE}/${path}`;
 const photo = (path: string, caption?: string): MediaItem => ({ src: img(path), caption });
 // Videos are converted to .mp4 with a matching '<name>_poster.jpg' frame alongside.
-const vid = (path: string, caption?: string): MediaItem => ({
+// Pass loop = true for short clips that should play like a GIF.
+const vid = (path: string, caption?: string, loop = false): MediaItem => ({
   src: img(path),
   caption,
   poster: img(path.replace(/\.mp4$/, '_poster.jpg')),
+  loop,
 });
 
 // ---------------------------------------------------------------------------
@@ -223,6 +227,56 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'c4-led-taillights',
+    category: 'cs',
+    slug: 'c4-corvette-led-taillights',
+    title: 'C4 Corvette Custom LED Tail Lights',
+    shortDescription:
+      'Addressable-LED replacements for the four round tail lamps on my 1984 C4 Corvette: 104 LEDs per lamp, one RP2040 per side, designed against FMVSS 108. In the design phase.',
+    longDescription:
+      "Custom internals for all four round tail lamps on a 1984–1990 C4 Corvette, as a companion to my engine swap. Each lamp is a round board of 104 SK6812 LEDs, and one RP2040 controller per side drives both of that side's lamps, reading the car's tail, brake and turn circuits through optocouplers. Before building anything, I wrote the design up as a traceable requirements set: from FMVSS 108 and SAE rules down to individual parts and firmware functions, with every open question tracked until it is measured or tested. The project is in the design phase; the controller gets breadboarded before any PCBs are ordered.",
+    bullets: [
+      'Wrote a traceable requirements spec in StrictDoc covering regulatory (FMVSS 108, SAE J586), system, electrical, optical, firmware and mechanical requirements, each with a verification method, plus a decision log of alternatives and when to revisit each choice.',
+      'Laid out 104 SK6812 RGB LEDs per lamp on an 8 mm grid, rasterized as a ring and split into four 26-LED chains so a single dead LED takes out at most a quarter of one lamp.',
+      'Planned one RP2040 per side using all 8 PIO state machines to drive 8 LED chains in hardware, with an XY framebuffer, anti-aliased circle edges, and a sequential turn sweep that overrides stop only on the signaling side.',
+      'Used the factory tail, brake and turn circuits only as optocoupler trigger inputs, taking brake from the stop-switch wire so the stop function lights within a 10 ms target instead of waiting on flasher timing.',
+      'Designed the power path: a dedicated fused 12 AWG feed, P-channel MOSFET reverse-polarity protection and a TVS, local 12 V to 5 V conversion on each lamp board, and dormant mode targeting under 2 mA standby. Simulated the input protection in Falstad and flagged a conflict between the TVS clamp voltage and the buck converter’s input rating.',
+      'Rendered concepts of the look in Blender before committing to hardware.',
+    ],
+    tech: ['RP2040 (PIO)', 'SK6812 LEDs', 'C', 'PCB Design', 'FMVSS 108', 'StrictDoc', 'Falstad', 'Blender'],
+    date: '2026 – Present',
+    status: 'in-progress',
+    media: [
+      vid('cs/taillights/render_v3.mp4', 'Blender concept render (v3)', true),
+      vid('cs/taillights/render_v2.mp4', 'Blender concept render (v2)', true),
+    ],
+    links: {},
+    updates: [
+      {
+        date: '2026-10-17',
+        title: 'Requirements written',
+        text: 'Wrote the full requirements set and decision log in StrictDoc, from FMVSS 108 down to parts and firmware.',
+      },
+      {
+        date: '2026-09-14',
+        title: 'Concept render v3',
+        text: 'Refined the Blender render of the lamp.',
+        media: vid('cs/taillights/render_v3.mp4', 'Blender concept render (v3)', true),
+      },
+      {
+        date: '2026-09-12',
+        title: 'First concept renders',
+        text: 'Modeled the lamp in Blender to work out the look before designing hardware.',
+        media: vid('cs/taillights/render_v2.mp4', 'Blender concept render (v2)', true),
+      },
+      {
+        date: '2026-08',
+        title: 'Input protection simulation',
+        text: 'Simulated the TVS and zener input protection in Falstad.',
+      },
+    ],
+  },
+  {
     id: 'esp32-messaging',
     category: 'cs',
     slug: 'esp32-remote-messaging',
@@ -322,4 +376,5 @@ export const heroTiles: string[] = [
   'me_autonomous-robot_fire_slow',
   'cs_steno_pcb',
   'cs_steno_fully_assembled',
+  'cs_taillights_render',
 ].map((name) => img(`hero/${name}.jpg`));

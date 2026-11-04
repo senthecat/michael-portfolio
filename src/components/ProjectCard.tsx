@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatUpdateDate, mediaPoster, mediaSrc } from '../data/projects';
+import { formatUpdateDate, mediaLoop, mediaPoster, mediaSrc } from '../data/projects';
 import type { Project } from '../data/projects';
 import ProjectMedia from './ProjectMedia';
 
@@ -21,6 +21,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <ProjectMedia
           src={mediaSrc(project.media[0])}
           poster={mediaPoster(project.media[0])}
+          loop={mediaLoop(project.media[0])}
           alt={`${project.title} preview`}
           mode="thumb"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
