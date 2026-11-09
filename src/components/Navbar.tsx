@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { SiGithub, SiLinkedin } from 'react-icons/si';
+import { MdEmail } from 'react-icons/md';
 import { getProjectsByCategory } from '../data/projects';
+import { EMAIL } from '../data/contact';
 
-// ── Icon for LinkedIn / GitHub ───────────────────────────────────────────────
+// ── Icon for email / LinkedIn / GitHub ───────────────────────────────────────
 function ExternalIconLink({
   href,
   label,
@@ -13,11 +15,13 @@ function ExternalIconLink({
   label: string;
   children: React.ReactNode;
 }) {
+  // Web links open in a new tab; mailto links hand off to the mail app instead.
+  const newTab = !href.startsWith('mailto:');
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={newTab ? '_blank' : undefined}
+      rel={newTab ? 'noopener noreferrer' : undefined}
       aria-label={label}
       className="text-slate-400 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded"
     >
@@ -242,6 +246,9 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       </div>
 
       <div className="flex gap-5 pt-2 border-t border-white/10">
+        <ExternalIconLink href={`mailto:${EMAIL}`} label={`Email ${EMAIL}`}>
+          <MdEmail size={22} />
+        </ExternalIconLink>
         <ExternalIconLink href="https://www.linkedin.com/in/michael-tranfield-28bab2294/" label="LinkedIn">
           <SiLinkedin size={20} />
         </ExternalIconLink>
@@ -301,6 +308,9 @@ export default function Navbar() {
               About
             </NavLink>
             <span className="mx-2 h-4 w-px bg-white/20" aria-hidden="true" />
+            <ExternalIconLink href={`mailto:${EMAIL}`} label={`Email ${EMAIL}`}>
+              <MdEmail size={20} />
+            </ExternalIconLink>
             <ExternalIconLink href="https://www.linkedin.com/in/michael-tranfield-28bab2294/" label="LinkedIn profile">
               <SiLinkedin size={18} />
             </ExternalIconLink>
@@ -328,6 +338,9 @@ export default function Navbar() {
 
           {/* Icons + hamburger */}
           <div className="flex items-center gap-4">
+            <ExternalIconLink href={`mailto:${EMAIL}`} label={`Email ${EMAIL}`}>
+              <MdEmail size={20} />
+            </ExternalIconLink>
             <ExternalIconLink href="https://www.linkedin.com/in/michael-tranfield-28bab2294/" label="LinkedIn profile">
               <SiLinkedin size={18} />
             </ExternalIconLink>

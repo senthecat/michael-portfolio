@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SiGithub, SiLinkedin } from 'react-icons/si';
+import { MdEmail } from 'react-icons/md';
+import { EMAIL } from '../data/contact';
 
 // ── Photos ────────────────────────────────────────────────────────────────────
 // Drop files in public/assets/about/ and list them here; the photo grid stays hidden until filled in.
@@ -84,7 +86,13 @@ export default function About() {
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">Michael Tranfield</h1>
             <p className="text-slate-300 text-lg">Mechanical Engineering + Computer Science &amp; Engineering</p>
             <p className="text-slate-400">UC Irvine · Class of 2027</p>
-            <div className="flex gap-3 mt-5 justify-center sm:justify-start">
+            <div className="flex flex-wrap gap-3 mt-5 justify-center sm:justify-start">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium border border-white/15 transition-colors duration-150"
+              >
+                <MdEmail size={17} aria-hidden="true" /> {EMAIL}
+              </a>
               <a
                 href="https://www.linkedin.com/in/michael-tranfield-28bab2294/"
                 target="_blank"
