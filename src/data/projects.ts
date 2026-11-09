@@ -277,6 +277,59 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'cable-cruisers',
+    category: 'me',
+    slug: 'cable-cruisers',
+    title: 'Cable Cruisers: Cable-Crawling Camera Robot',
+    shortDescription:
+      'Senior design project: a compact robot that crawls a 20 m cable in the desert, streaming and recording 4K video. I’m Project Lead and handle controls and video streaming.',
+    longDescription:
+      'Cable Cruisers is a compact cable-crawling robot designed to traverse a roughly 20-meter cable in the dry desert climate of Burns Piñon Ridge Reserve, the UC Natural Reserve near Yucca Valley. It will stream and record an art exhibition for three months, running unattended through heat, wind, and power or network outages while hanging safely over visitors. Fall quarter is design; winter is the build and field testing.',
+    bullets: [
+      'As Project Lead, I’m the main contact between our sponsor and the team. I run our meetings, assign roles and tasks, and keep everyone on track for our milestones.',
+      'I keep complete, organized documentation of the team’s work throughout the project.',
+      'I’m responsible for controls: integrating the sensors that monitor and track the robot, like Hall-effect end-of-wire detection with a backup limit switch.',
+      'I’m also responsible for video streaming. The robot sends live and recorded 4K video over the internet to a domain of the sponsor’s choosing, and uses cyclic recording so it never stops: once storage fills, it overwrites the oldest footage, keeping up to 3 days.',
+    ],
+    tech: [
+      'Project Leadership',
+      'Sensors & Controls',
+      '4K Video Streaming',
+      'Hall-Effect Sensing',
+      'Requirements Engineering',
+      'Documentation',
+    ],
+    date: '2026 – Present',
+    status: 'in-progress',
+    media: [
+      photo('me/cable-cruisers/michael_sketch.jpg', 'My concept sketch: worm-geared stepper drive, slip-ring camera mount, Hall-effect end detection'),
+    ],
+    links: {},
+    updates: [
+      {
+        date: '2026-11-02',
+        title: 'Preliminary Design Review',
+        text: 'Presented our preliminary design. I covered the functional requirements, the sensors and controls subsystem, the control logic, and the timeline. Next up: concept finalization and a BOM by Nov 13.',
+      },
+      {
+        date: '2026-10-30',
+        title: 'Requirements documented',
+        text: 'Finished the first full set of functional, performance, constraint and design requirements, each traced to a stakeholder need.',
+      },
+      {
+        date: '2026-10-29',
+        title: 'Concept sketches',
+        text: 'Each of us sketched concepts. Mine had two: a stepper motor driving the wheels through a 28:1 worm gear with the 4K camera on a planetary-gear mount, and a gear-driven camera on a slip ring. Both used Hall-effect sensors to find magnets at each end of the 20 m cable.',
+        media: photo('me/cable-cruisers/michael_sketch.jpg', 'My concept sketch'),
+      },
+      {
+        date: '2026-10-22',
+        title: 'Problem definition',
+        text: 'Presented the problem definition: who the robot serves, where it runs, and what it has to survive.',
+      },
+    ],
+  },
+  {
     id: 'esp32-messaging',
     category: 'cs',
     slug: 'esp32-remote-messaging',
