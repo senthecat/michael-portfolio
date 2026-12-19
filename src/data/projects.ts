@@ -330,6 +330,33 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'checkers-ai',
+    category: 'cs',
+    slug: 'checkers-mcts-ai',
+    title: 'Checkers AI: Monte Carlo Tree Search',
+    shortDescription:
+      'A C++ checkers agent for CS 171 (Artificial Intelligence) that plays by Monte Carlo Tree Search, with heuristic-guided rollouts and a material-based evaluation, on a 2.5-second budget per move.',
+    longDescription:
+      "For UC Irvine's CS 171 checkers tournament, each student writes an agent that plugs into a shared game engine and plays the course's Poor, Average and Good sample AIs. My agent is written in C++ and chooses moves with Monte Carlo Tree Search (MCTS): instead of hand-tuning a deep minimax search, it plays thousands of fast simulated games from the current position and keeps the move that the search visited most. I built the search tree, the rollout policy and the evaluation myself on top of the course's board and move-generation code.",
+    bullets: [
+      'Implemented the four MCTS phases in C++: UCT selection (exploration constant C = 1.4), expansion of one untried move at a time, simulation, and backpropagation of win/tie/loss scores up the tree.',
+      'Runs as many search iterations as fit in a 2.5-second time budget per move, then plays the most-visited child of the root; a position with only one legal move is answered instantly.',
+      'Replaced purely random rollouts with a guided policy that scores each move: +2 per jump captured, +3 for promoting to a king, +0.5 for moving to an edge where it can’t be captured, with 15% of moves kept random so simulations stay varied.',
+      'Capped rollouts at 4× the board height in plies; a rollout that hits the cap is scored by a material evaluation (kings worth 1.5 men) instead of being thrown away, and ties count as half a win.',
+      'Searched in place on a single board: each iteration counts the moves it plays and undoes them afterward, so no board copies are made in the hot loop. The tree is freed recursively after every move.',
+      'Tuned the exploration constant, rollout depth, randomness and time limit by playing the agent against the course’s sample AIs.',
+    ],
+    tech: ['C++', 'Monte Carlo Tree Search', 'UCT', 'Game AI', 'Heuristic Search', 'Python'],
+    date: 'Dec 2026',
+    status: 'complete',
+    media: [
+      photo('cs/checkers-ai/mcts_overview.jpg', 'How the agent picks a move: Monte Carlo Tree Search over checkers positions'),
+    ],
+    links: {
+      github: 'https://github.com/senthecat/checkers_student_AI',
+    },
+  },
+  {
     id: 'esp32-messaging',
     category: 'cs',
     slug: 'esp32-remote-messaging',
